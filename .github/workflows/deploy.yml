@@ -16,20 +16,49 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Build static export
+        run: npm run build
+
+      - name: Verify the export looks sane
+        run: |
+          test -f out/index.html || { echo "::error::out/index.html missing"; exit 1; }
+          test -f out/CNAME     || { echo "::error::out/CNAME missing - custom domain would be dropped"; exit 1; }
+          grep -q "Good ideas" out/index.html || { echo "::error::hero copy missing from export"; exit 1; }
+          echo "export OK ($(du -sh out | cut -f1))"
+
+      - uses: actions/configure-pages@v5
+
+      # Only the built output is published. Source, README and DEPLOY.md
+      # deliberately stay out of the deployed site.
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
   deploy:
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/configure-pages@v5
-
-      # The site is plain static files, so the repo root is the artifact.
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-
       - id: deployment
         uses: actions/deploy-pages@v4

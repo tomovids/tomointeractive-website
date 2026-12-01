@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844" role="img" aria-label="Measy recipe detail">
+  <defs>
+    <clipPath id="r2"><rect width="390" height="844" rx="0"/></clipPath>
+  </defs>
+  <g clip-path="url(#r2)">
+    <rect width="390" height="844" fill="#F5F7F0"/>
+    
+  <rect x="0" y="0" width="390" height="330" fill="#C4D9B9"/>
+  <circle cx="195" cy="170" r="86" fill="#245C43" opacity="0.18"/>
+  <circle cx="195" cy="170" r="52" fill="#245C43" opacity="0.26"/>
+  <rect x="24" y="300" width="342" height="150" rx="26" fill="#FFFFFF"/>
+  <text x="48" y="340" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.2" fill="#79A88B">30 MIN  ·  SERVES 4</text>
+  <text x="48" y="378" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="24" fill="#10291F">Recipe name</text>
+  <rect x="48" y="398" width="250" height="11" rx="5.5" fill="#10291F" opacity="0.22"/>
+  <rect x="48" y="418" width="180" height="11" rx="5.5" fill="#10291F" opacity="0.22"/>
+  <circle cx="38" cy="476" r="9" fill="none" stroke="#79A88B" stroke-width="2"/><rect x="60" y="470" width="196" height="12" rx="6" fill="#10291F" opacity="0.6"/><circle cx="38" cy="522" r="9" fill="none" stroke="#79A88B" stroke-width="2"/><rect x="60" y="516" width="150" height="12" rx="6" fill="#10291F" opacity="0.6"/><circle cx="38" cy="568" r="9" fill="none" stroke="#79A88B" stroke-width="2"/><rect x="60" y="562" width="224" height="12" rx="6" fill="#10291F" opacity="0.6"/><circle cx="38" cy="614" r="9" fill="none" stroke="#79A88B" stroke-width="2"/><rect x="60" y="608" width="172" height="12" rx="6" fill="#10291F" opacity="0.6"/><circle cx="38" cy="660" r="9" fill="none" stroke="#79A88B" stroke-width="2"/><rect x="60" y="654" width="138" height="12" rx="6" fill="#10291F" opacity="0.6"/>
+  <rect x="24" y="742" width="342" height="56" rx="28" fill="#245C43"/>
+  <text x="195" y="777" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="700" font-size="15" fill="#D6F582">Add to list</text>
+    <text x="195" y="824" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.2" fill="#79A88B">PLACEHOLDER SCREEN</text>
+  </g>
+</svg>
