@@ -1,41 +1,54 @@
 /* ============================================================
    Featured applications.
 
-   This is the only file you need to touch to add an app to the
-   portfolio — the showcase components read entirely from here.
+   This is the only file to touch to add or update a product —
+   the showcase components render entirely from here.
 
    Anything set to `null` renders as a visible placeholder on the
-   site, so missing assets and links are obvious rather than silently
-   broken. Fill them in as they become available.
+   site rather than breaking, so gaps are obvious.
    ============================================================ */
 
 export type Platform = "iOS" | "Android" | "Web";
 
 export type AppLayout = "media-right" | "media-left";
 
+export interface AppFeature {
+  title: string;
+  body: string;
+}
+
 export interface FeaturedApp {
   slug: string;
   name: string;
-  /** Short category label shown in the mono chip row. */
+  /** Full store name, shown next to the icon. */
+  storeName: string;
   category: string;
   platforms: Platform[];
-  /** Big editorial headline for the showcase. */
+  /** Short meta line under the store name. */
+  meta: string;
+  /** Big editorial headline. "\n" forces a line break. */
   headline: string;
   description: string;
-  /** Alternates the composition so showcases don't all look alike. */
+  /** Three-ish feature rows, rendered as a definition list. */
+  features: AppFeature[];
+  /** Closing note under the actions. */
+  note: string | null;
+  /** Alternates composition so showcases don't all look alike. */
   layout: AppLayout;
-  /** Per-app colour treatment. Values are CSS colours. */
   theme: {
     surface: string;
     ink: string;
     accent: string;
     chip: string;
   };
-  /** Path under /public, or null for a placeholder wordmark. */
-  logo: string | null;
-  /** Device screenshots, front-to-back. Replace with real captures. */
-  screens: string[];
-  /** External links. null hides/disables the button. */
+  /** Path under /public, or null for a lettermark stand-in. */
+  icon: string | null;
+  /**
+   * Store marketing shots. These already include a device frame and
+   * background, so they are rendered as flat cards — do NOT wrap them
+   * in an additional phone frame.
+   */
+  shots: { src: string; alt: string }[];
   links: {
     appStore: string | null;
     googlePlay: string | null;
@@ -47,11 +60,28 @@ export const FEATURED_APPS: FeaturedApp[] = [
   {
     slug: "measy",
     name: "Measy",
+    storeName: "Measy: Meal Planner",
     category: "Food & Drink",
-    platforms: ["iOS", "Android"],
-    headline: "Less planning.\nMore living.",
+    platforms: ["iOS"],
+    meta: "iOS · Food & Drink · Free to download",
+    headline: "Dinner,\nsorted.",
     description:
-      "Measy turns the weekly shop into something you barely think about. Plan meals, build the grocery list automatically, and walk into the shop knowing exactly what you need.",
+      "Our first consumer app, live on the App Store. Tell it what you like, where you shop and what you want to spend; it plans a week of dinners and writes the shopping list — all within budget.",
+    features: [
+      {
+        title: "A week of dinners from £25",
+        body: "481 real recipes with photos, priced against the supermarket you actually use — Aldi to Waitrose, plus EU and US stores — so the plan total is a number you can trust at the till.",
+      },
+      {
+        title: "Planned around your life",
+        body: "Allergies, dislikes, cooking days, kitchen kit and household size all shape the week. Swap any dinner in a tap; the list updates itself.",
+      },
+      {
+        title: "Streaks and community",
+        body: "Mark tonight cooked to keep a streak going, share your own recipes, and ask other Measy cooks what they'd make.",
+      },
+    ],
+    note: "Designed, built and shipped end to end by the studio. Charted in the UK Food & Drink top 200 on launch day.",
     layout: "media-right",
     theme: {
       surface: "#C4D9B9",
@@ -59,19 +89,25 @@ export const FEATURED_APPS: FeaturedApp[] = [
       accent: "#245C43",
       chip: "rgba(16,41,31,0.08)",
     },
-    // TODO: replace with the real Measy mark (SVG preferred).
-    logo: null,
-    // TODO: replace these three with real Measy screenshots (1170x2532 @3x).
-    screens: [
-      "/assets/placeholders/measy-screen-1.svg",
-      "/assets/placeholders/measy-screen-2.svg",
-      "/assets/placeholders/measy-screen-3.svg",
+    icon: "/assets/measy/icon.png",
+    shots: [
+      {
+        src: "/assets/measy/screen-1.jpg",
+        alt: "Measy plan screen: a week of dinners with the total against the budget",
+      },
+      {
+        src: "/assets/measy/screen-2.jpg",
+        alt: "Measy explore screen: dishes with photos and prices",
+      },
+      {
+        src: "/assets/measy/screen-3.jpg",
+        alt: "Measy recipe screen: ingredients, steps and a tailored serving",
+      },
     ],
     links: {
-      // TODO: paste the real store URLs once the listings are live.
-      appStore: null,
+      appStore: "https://apps.apple.com/gb/app/measy-meal-planner/id6802489151",
       googlePlay: null,
-      website: null,
+      website: "https://getmeasy.com",
     },
   },
 ];

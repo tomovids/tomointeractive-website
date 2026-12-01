@@ -77,7 +77,8 @@ link ever points at a mailbox that doesn't exist. Replace with real aliases
 
 - Privacy policy and terms pages don't exist; the footer shows them as marked
   placeholders rather than dead links.
-- Measy store listings and support URL are not yet set.
+- Measy has no support URL yet (`lib/contact.ts`), so it shows a "soon" chip.
+- Measy is iOS-only, so no Google Play link is rendered.
 
 ## Accessibility
 

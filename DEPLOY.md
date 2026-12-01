@@ -51,8 +51,8 @@ and push. Each deploy fully replaces the published output.
 - [x] `www` resolves and serves the site
 - [x] Google Workspace MX intact
 - [x] Statutory trading disclosure in the footer (company no. 17045564)
-- [ ] Replace Measy placeholder screenshots with real captures
-- [ ] Add Measy App Store / Google Play / website URLs (`lib/apps.ts`)
+- [x] Measy App Store listing, website and real screenshots wired up
+- [ ] Add a Measy support URL (`lib/contact.ts`)
 - [ ] Create privacy policy and terms pages, then link them in `Footer.tsx`
 - [ ] Send a test email to `contact@tomointeractive.com`
 - [ ] Check the social card renders (paste the URL into Slack/Discord)
