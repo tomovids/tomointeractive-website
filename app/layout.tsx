@@ -48,10 +48,17 @@ export const metadata: Metadata = {
       "An independent digital product studio building thoughtful apps that make everyday life a little better.",
     images: ["/assets/og-image.png"],
   },
+  // ?v= busts browser icon caches, which are unusually sticky — without it a
+  // visitor who saw the old branding keeps the old icon more or less forever.
   icons: {
-    icon: "/assets/favicon.svg",
-    apple: "/assets/apple-touch-icon.png",
+    icon: [
+      { url: "/favicon.ico?v=3", sizes: "any" },
+      { url: "/assets/favicon.svg?v=3", type: "image/svg+xml" },
+      { url: "/assets/icon-32.png?v=3", type: "image/png", sizes: "32x32" },
+    ],
+    apple: [{ url: "/assets/apple-touch-icon.png?v=3", sizes: "180x180" }],
   },
+  manifest: "/site.webmanifest?v=3",
 };
 
 export const viewport: Viewport = {

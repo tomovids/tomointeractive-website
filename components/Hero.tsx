@@ -62,7 +62,7 @@ export default function Hero() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-[16%] -top-[26%] h-[760px] w-[760px] rounded-full bg-sage/35 blur-[130px]"
+        className="ambient-blur pointer-events-none absolute -right-[16%] -top-[26%] h-[760px] w-[760px] rounded-full bg-sage/35 blur-[110px]"
       />
 
       <div className="relative mx-auto max-w-[1280px]">

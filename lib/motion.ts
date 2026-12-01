@@ -20,3 +20,40 @@ export function prefersReducedMotion(): boolean {
   if (typeof window === "undefined") return false;
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
+
+/**
+ * Touch devices. Used to skip the expensive effects — continuous SVG path
+ * morphing, large animated blurs, smooth-scroll hijacking — which cost far
+ * more on a phone than they add visually.
+ */
+export function isCoarsePointer(): boolean {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia("(pointer: coarse)").matches;
+}
+
+/**
+ * Calls `onEnter` / `onLeave` as the element crosses the viewport, so looping
+ * animations can be parked while off screen instead of burning frames.
+ * Returns a cleanup function.
+ */
+export function whileVisible(
+  el: Element,
+  onEnter: () => void,
+  onLeave: () => void
+): () => void {
+  if (typeof IntersectionObserver === "undefined") {
+    onEnter();
+    return () => {};
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) onEnter();
+        else onLeave();
+      }
+    },
+    { rootMargin: "120px" }
+  );
+  io.observe(el);
+  return () => io.disconnect();
+}

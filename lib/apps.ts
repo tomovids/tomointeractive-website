@@ -60,28 +60,32 @@ export const FEATURED_APPS: FeaturedApp[] = [
   {
     slug: "measy",
     name: "Measy",
-    storeName: "Measy: Meal Planner",
+    storeName: "Measy: Meal Planner & Recipes",
     category: "Food & Drink",
     platforms: ["iOS"],
-    meta: "iOS · Food & Drink · Free to download",
+    meta: "iOS · Food & Drink · Free with in-app purchases",
     headline: "Dinner,\nsorted.",
     description:
-      "Our first consumer app, live on the App Store. Tell it what you like, where you shop and what you want to spend; it plans a week of dinners and writes the shopping list — all within budget.",
+      "Our first consumer app, live on the App Store. Measy plans your week of dinners, prices the shop and tells you what to cook tonight — no recipe rabbit holes, no midweek “what are we eating?”, no food going soft in the bottom of the fridge.",
     features: [
       {
-        title: "A week of dinners from £25",
-        body: "481 real recipes with photos, priced against the supermarket you actually use — Aldi to Waitrose, plus EU and US stores — so the plan total is a number you can trust at the till.",
+        title: "977 dinners, none of them a project",
+        body: "Most land on the table in 15 to 30 minutes. Proper recipes with clear steps, real cost per serving, and photos of what you’re actually making.",
       },
       {
-        title: "Planned around your life",
-        body: "Allergies, dislikes, cooking days, kitchen kit and household size all shape the week. Swap any dinner in a tap; the list updates itself.",
+        title: "A shopping list ready before you are",
+        body: "Every ingredient grouped the way you walk round the shop, priced for Aldi, Tesco, Lidl, ASDA, Sainsbury’s, Morrisons, Waitrose, Co-op or M&S. Tick as you go.",
       },
       {
-        title: "Streaks and community",
-        body: "Mark tonight cooked to keep a streak going, share your own recipes, and ask other Measy cooks what they'd make.",
+        title: "Built around your kitchen",
+        body: "Where you shop, what you spend, who you’re feeding and what you don’t eat all shape the week. Don’t fancy one? Swap it — the plan and the list update together.",
+      },
+      {
+        title: "Measy Fit",
+        body: "Training for something? Get whole days built around your goal — breakfast, lunch, dinner and snacks — with protein and calories worked out for you.",
       },
     ],
-    note: "Designed, built and shipped end to end by the studio. Charted in the UK Food & Drink top 200 on launch day.",
+    note: "Designed, built and shipped end to end by the studio. Available in seven languages; charted in the UK Food & Drink top 200 on launch day.",
     layout: "media-right",
     theme: {
       surface: "#C4D9B9",
@@ -89,23 +93,23 @@ export const FEATURED_APPS: FeaturedApp[] = [
       accent: "#245C43",
       chip: "rgba(16,41,31,0.08)",
     },
-    icon: "/assets/measy/icon.png",
+    icon: "/assets/measy/icon.webp",
     shots: [
       {
-        src: "/assets/measy/screen-1.jpg",
-        alt: "Measy plan screen: a week of dinners with the total against the budget",
+        src: "/assets/measy/screen-plan.webp",
+        alt: "Measy plan screen: a week of dinners with the shop total against your budget",
       },
       {
-        src: "/assets/measy/screen-2.jpg",
-        alt: "Measy explore screen: dishes with photos and prices",
+        src: "/assets/measy/screen-explore.webp",
+        alt: "Measy explore screen: recipe collections with photos and cost per serving",
       },
       {
-        src: "/assets/measy/screen-3.jpg",
-        alt: "Measy recipe screen: ingredients, steps and a tailored serving",
+        src: "/assets/measy/screen-recipe.webp",
+        alt: "Measy recipe screen: ingredients, steps and cost for a tailored serving",
       },
     ],
     links: {
-      appStore: "https://apps.apple.com/gb/app/measy-meal-planner/id6802489151",
+      appStore: "https://apps.apple.com/gb/app/measy-meal-planner-recipes/id6802489151",
       googlePlay: null,
       website: "https://getmeasy.com",
     },

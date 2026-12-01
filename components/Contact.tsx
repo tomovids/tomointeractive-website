@@ -13,7 +13,7 @@ import {
   SUPPORT_LINKS,
   resolveEmail,
 } from "@/lib/contact";
-import { prefersReducedMotion } from "@/lib/motion";
+import { prefersReducedMotion, isCoarsePointer, whileVisible } from "@/lib/motion";
 
 type CopyState = "idle" | "copied" | "failed";
 
@@ -53,27 +53,43 @@ export default function Contact() {
   const shapesRef = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  /* Slow ambient drift behind the headline. */
+  /* Slow ambient drift behind the headline.
+     These are very large, heavily blurred surfaces. Animating them forces the
+     compositor to re-rasterise a big blur every frame, which is expensive on
+     phone GPUs — so they stay static on touch devices and are parked whenever
+     the section is off screen. */
   useEffect(() => {
     const el = shapesRef.current;
-    if (!el || prefersReducedMotion()) return;
+    if (!el || prefersReducedMotion() || isCoarsePointer()) return;
 
+    const tweens: gsap.core.Tween[] = [];
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>("[data-blob]").forEach((blob, i) => {
-        gsap.to(blob, {
-          x: "random(-70, 70)",
-          y: "random(-50, 50)",
-          scale: "random(0.9, 1.15)",
-          duration: 14 + i * 3,
-          ease: "sine.inOut",
-          repeat: -1,
-          yoyo: true,
-          delay: i * 1.2,
-        });
+        tweens.push(
+          gsap.to(blob, {
+            x: "random(-70, 70)",
+            y: "random(-50, 50)",
+            scale: "random(0.9, 1.15)",
+            duration: 14 + i * 3,
+            ease: "sine.inOut",
+            repeat: -1,
+            yoyo: true,
+            delay: i * 1.2,
+          })
+        );
       });
     }, el);
 
-    return () => ctx.revert();
+    const stopWatching = whileVisible(
+      el,
+      () => tweens.forEach((t) => t.resume()),
+      () => tweens.forEach((t) => t.pause())
+    );
+
+    return () => {
+      stopWatching();
+      ctx.revert();
+    };
   }, []);
 
   useEffect(
@@ -99,9 +115,9 @@ export default function Contact() {
       className="on-dark relative overflow-hidden bg-midnight px-5 py-24 text-ivory sm:px-8 sm:py-32 lg:py-40"
     >
       <div ref={shapesRef} aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div data-blob className="absolute -left-32 top-10 h-[460px] w-[460px] rounded-full bg-evergreen opacity-45 blur-[110px]" />
-        <div data-blob className="absolute -right-24 bottom-0 h-[420px] w-[420px] rounded-full bg-eucalyptus opacity-25 blur-[120px]" />
-        <div data-blob className="absolute left-1/2 top-1/3 h-[260px] w-[260px] rounded-full bg-pear opacity-10 blur-[100px]" />
+        <div data-blob className="ambient-blur absolute -left-32 top-10 h-[460px] w-[460px] rounded-full bg-evergreen opacity-45 blur-[110px]" />
+        <div data-blob className="ambient-blur absolute -right-24 bottom-0 h-[420px] w-[420px] rounded-full bg-eucalyptus opacity-25 blur-[120px]" />
+        <div data-blob className="ambient-blur absolute left-1/2 top-1/3 h-[260px] w-[260px] rounded-full bg-pear opacity-10 blur-[100px]" />
       </div>
 
       <div className="relative mx-auto max-w-[1280px]">

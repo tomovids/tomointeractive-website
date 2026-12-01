@@ -9,3 +9,4 @@ Thumbs.db
 .netlify
 .wrangler
 next-env.d.ts
+*.tsbuildinfo

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
-import { prefersReducedMotion } from "@/lib/motion";
+import { prefersReducedMotion, isCoarsePointer, whileVisible } from "@/lib/motion";
 
 const POINTS = 16; // 8 petals — alternating outer/inner radii
 const SIZE = 520;
@@ -79,18 +79,28 @@ export default function Starburst({ className = "", id }: Props) {
       return;
     }
 
-    const state = { t: 0 };
-    const morph = gsap.to(state, {
-      t: 1,
-      duration: 5.5,
-      ease: "sine.inOut",
-      repeat: -1,
-      yoyo: true,
-      onUpdate: () => {
-        const r = A.map((a, i) => a + (B[i] - a) * state.t);
-        path.setAttribute("d", buildPath(r, state.t * 0.22));
-      },
-    });
+    const coarse = isCoarsePointer();
+
+    // The morph rewrites a path string on every frame, which is main-thread
+    // work a phone feels. Touch devices get the resting shape plus the cheap,
+    // GPU-composited rotation instead.
+    let morph: gsap.core.Tween | null = null;
+    if (coarse) {
+      path.setAttribute("d", buildPath(A, 0));
+    } else {
+      const state = { t: 0 };
+      morph = gsap.to(state, {
+        t: 1,
+        duration: 5.5,
+        ease: "sine.inOut",
+        repeat: -1,
+        yoyo: true,
+        onUpdate: () => {
+          const r = A.map((a, i) => a + (B[i] - a) * state.t);
+          path.setAttribute("d", buildPath(r, state.t * 0.22));
+        },
+      });
+    }
 
     const spin = gsap.to(spinner, {
       rotation: 360,
@@ -100,9 +110,16 @@ export default function Starburst({ className = "", id }: Props) {
       transformOrigin: "50% 50%",
     });
 
+    // Park both loops while the sculpture is off screen.
+    const stopWatching = whileVisible(
+      wrap,
+      () => { morph?.resume(); spin.resume(); },
+      () => { morph?.pause(); spin.pause(); }
+    );
+
     // Cursor parallax — the shape leans toward the pointer.
     let cleanupPointer: (() => void) | undefined;
-    if (window.matchMedia("(pointer: fine)").matches) {
+    if (!coarse) {
       const xTo = gsap.quickTo(wrap, "x", { duration: 1.1, ease: "power3.out" });
       const yTo = gsap.quickTo(wrap, "y", { duration: 1.1, ease: "power3.out" });
       const onMove = (e: MouseEvent) => {
@@ -116,7 +133,8 @@ export default function Starburst({ className = "", id }: Props) {
     }
 
     return () => {
-      morph.kill();
+      stopWatching();
+      morph?.kill();
       spin.kill();
       cleanupPointer?.();
     };

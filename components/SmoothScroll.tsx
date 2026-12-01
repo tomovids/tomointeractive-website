@@ -1,47 +1,61 @@
 "use client";
 
 import { useEffect } from "react";
-import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { prefersReducedMotion } from "@/lib/motion";
+import { prefersReducedMotion, isCoarsePointer } from "@/lib/motion";
 
 /**
  * Drives page scrolling through Lenis and keeps ScrollTrigger in step with it.
  *
- * Deliberately light inertia (lerp 0.1, no multiplier change) — the brief asks
- * for smooth scrolling without hijacking, so wheel distance still maps 1:1 to
- * page distance. Skipped entirely when the OS asks for reduced motion.
+ * Lenis is imported dynamically and only on devices that will actually use it,
+ * so phones never download, parse or run it. Touch devices already have better
+ * native momentum scrolling, and a per-frame scroll callback there is pure cost
+ * — that is where the mobile lag came from.
+ *
+ * Inertia is deliberately light (lerp 0.1, no multiplier change): the brief
+ * asks for smooth scrolling without hijacking, so wheel distance still maps
+ * 1:1 to page distance.
  */
 export default function SmoothScroll() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
-    if (prefersReducedMotion()) {
+    if (prefersReducedMotion() || isCoarsePointer()) {
       // Native scrolling only; ScrollTrigger still works off window scroll.
       ScrollTrigger.refresh();
       return;
     }
 
-    const lenis = new Lenis({
-      lerp: 0.1,
-      wheelMultiplier: 1,
-      smoothWheel: true,
-      // Touch devices already have good native inertia.
-      syncTouch: false,
+    let cleanup: (() => void) | undefined;
+    let cancelled = false;
+
+    import("lenis").then(({ default: Lenis }) => {
+      if (cancelled) return;
+
+      const lenis = new Lenis({
+        lerp: 0.1,
+        wheelMultiplier: 1,
+        smoothWheel: true,
+        syncTouch: false,
+      });
+
+      lenis.on("scroll", ScrollTrigger.update);
+
+      const raf = (time: number) => lenis.raf(time * 1000);
+      gsap.ticker.add(raf);
+      gsap.ticker.lagSmoothing(0);
+      ScrollTrigger.refresh();
+
+      cleanup = () => {
+        gsap.ticker.remove(raf);
+        lenis.destroy();
+      };
     });
 
-    lenis.on("scroll", ScrollTrigger.update);
-
-    const raf = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(raf);
-    gsap.ticker.lagSmoothing(0);
-
-    ScrollTrigger.refresh();
-
     return () => {
-      gsap.ticker.remove(raf);
-      lenis.destroy();
+      cancelled = true;
+      cleanup?.();
     };
   }, []);
 

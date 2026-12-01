@@ -78,6 +78,24 @@ html.lenis, html.lenis body { height: auto; }
   }
 }
 
+/* ---------- Mobile performance ----------
+   backdrop-filter on a fixed, always-visible bar forces iOS to re-blur the
+   page behind it on every scroll frame. It is the single most expensive
+   effect on the page for phones, and buys little at that size, so touch
+   devices get an opaque bar instead. */
+@media (pointer: coarse) {
+  .nav-glass {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    /* Explicit rgb() rather than color-mix(): the latter resolved to
+       transparent here, which left the bar see-through once the blur was
+       removed. */
+    background: rgb(245 247 240 / 0.97);
+  }
+  /* Large blur radii are costly to rasterise on mobile GPUs. */
+  .ambient-blur { filter: blur(60px) !important; }
+}
+
 /* Utility: a line-clipping wrapper for masked headline reveals.
    The padding/negative-margin pair stops the mask cropping descenders
    (the 'p' in "apps") while the line sits at rest. */

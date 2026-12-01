@@ -80,6 +80,36 @@ link ever points at a mailbox that doesn't exist. Replace with real aliases
 - Measy has no support URL yet (`lib/contact.ts`), so it shows a "soon" chip.
 - Measy is iOS-only, so no Google Play link is rendered.
 
+## Performance
+
+Mobile was lagging before these were put in; keep them in mind when adding effects.
+
+- **Lenis is dynamically imported and skipped on touch devices.** Phones have
+  better native momentum scrolling, and a per-frame scroll callback there is
+  pure cost. It is a separate chunk, so phones never download it.
+- **The starburst stops morphing on touch.** The morph rewrites an SVG path
+  string every frame, which is main-thread work. Touch gets the resting shape
+  plus the cheap, GPU-composited rotation.
+- **Looping animations park off screen** via `whileVisible()` in `lib/motion.ts`.
+  Anything with `repeat: -1` should use it.
+- **`backdrop-filter` is removed on touch** (`.nav-glass` in `globals.css`).
+  A blurred fixed bar forces iOS to re-blur the page on every scroll frame —
+  it was the single most expensive effect on the page.
+- **Large blurs shrink to 60px on touch** (`.ambient-blur`).
+- **Images are pre-sized WebP.** Static export means `next/image` cannot
+  optimise at runtime, so source files must already be the right size. The
+  Measy set is 171KB total; it was 721KB as full-size JPEG/PNG.
+
+## Icons
+
+`public/favicon.ico` (16/32/48), `public/assets/favicon.svg`, `icon-32/192/512.png`,
+`apple-touch-icon.png` and `site.webmanifest`. The `?v=` on the icon URLs in
+`layout.tsx` exists because browsers cache favicons very aggressively — **bump
+it whenever the icon changes**, or returning visitors keep the old one.
+
+A root `/favicon.ico` is required: browsers request that path regardless of what
+the HTML declares, and without it they fall back to a stale cached icon.
+
 ## Accessibility
 
 Every text element was checked against WCAG AA (4.5:1 body, 3:1 large text) and

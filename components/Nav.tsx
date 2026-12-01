@@ -89,7 +89,7 @@ export default function Nav() {
         className={[
           "mx-auto flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
           floating
-            ? "max-w-[760px] rounded-pill border border-midnight/10 bg-ivory/75 px-4 py-2.5 shadow-lift backdrop-blur-xl sm:px-5"
+            ? "nav-glass max-w-[760px] rounded-pill border border-midnight/10 bg-ivory/75 px-4 py-2.5 shadow-lift backdrop-blur-xl sm:px-5"
             : "max-w-[1280px] rounded-pill border border-transparent bg-transparent px-2 py-3 sm:px-4",
         ].join(" ")}
       >
@@ -144,7 +144,7 @@ export default function Nav() {
         id="mobile-nav"
         ref={panelRef}
         style={{ display: "none", height: 0, opacity: 0 }}
-        className="mx-auto mt-2 max-w-[760px] overflow-hidden rounded-[28px] border border-midnight/10 bg-ivory/95 backdrop-blur-xl md:hidden"
+        className="nav-glass mx-auto mt-2 max-w-[760px] overflow-hidden rounded-[28px] border border-midnight/10 bg-ivory/95 md:hidden"
       >
         <div className="flex flex-col p-3">
           {LINKS.map((l) => (
