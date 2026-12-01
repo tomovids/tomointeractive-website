@@ -120,7 +120,7 @@ export default function AppShowcase({ app }: { app: FeaturedApp }) {
     <div ref={mediaRef} className="relative [perspective:1500px] [transform-style:preserve-3d]">
       <div className="relative mx-auto flex max-w-[600px] items-center justify-center gap-2.5 sm:gap-4">
         <ShowcaseShot {...app.shots[0]} depth={1} className="w-[31%] translate-y-6" />
-        <ShowcaseShot {...app.shots[1]} depth={2.4} className="z-10 w-[38%]" priority />
+        <ShowcaseShot {...app.shots[1]} depth={2.4} className="z-10 w-[38%]" />
         <ShowcaseShot {...app.shots[2]} depth={1.5} className="w-[31%] translate-y-9" />
       </div>
     </div>

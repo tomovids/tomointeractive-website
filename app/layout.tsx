@@ -7,7 +7,7 @@ const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-jakarta",
   display: "swap",
-  weight: ["500", "600", "700", "800"],
+  weight: ["600", "700", "800"],
 });
 
 const manrope = Manrope({
@@ -105,7 +105,12 @@ export default function RootLayout({
             that something will actually un-hide. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `document.documentElement.classList.add('js')`,
+            __html:
+              "var d=document.documentElement;d.classList.add('js');" +
+              // If the bundle never runs, reveal everything rather than
+              // leaving the page permanently blank below the fold.
+              "setTimeout(function(){if(!d.hasAttribute('data-anim-ready'))" +
+              "d.classList.remove('js');},4000);",
           }}
         />
         <script

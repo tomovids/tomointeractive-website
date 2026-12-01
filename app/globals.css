@@ -62,6 +62,44 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 
+/* ---------- Hero intro ----------
+   Deliberately CSS, not JS. The hero is the first thing a visitor sees, so it
+   must paint and animate at first paint — not after ~250KB of JavaScript has
+   downloaded, parsed and hydrated. Nothing here is gated on `.js`, and every
+   animation uses `both` fill so the end state is the resting state. If
+   animations are unsupported the content simply shows. */
+@keyframes ti-rise {
+  from { transform: translateY(110%); }
+  to   { transform: none; }
+}
+@keyframes ti-fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes ti-pop {
+  from { opacity: 0; transform: scale(0.72) rotate(-14deg); }
+  to   { opacity: 1; transform: none; }
+}
+
+.hero-line > span {
+  display: block;
+  animation: ti-rise 1.05s var(--ease-out-soft) both;
+}
+.hero-line:nth-of-type(2) > span { animation-delay: 0.1s; }
+
+.hero-soft { animation: ti-fade-up 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+.hero-soft-1 { animation-delay: 0.42s; }
+.hero-soft-2 { animation-delay: 0.51s; }
+.hero-soft-3 { animation-delay: 0.60s; }
+
+.hero-art { animation: ti-pop 1.3s cubic-bezier(0.34, 1.3, 0.64, 1) both 0.18s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-line > span,
+  .hero-soft,
+  .hero-art { animation: none !important; }
+}
+
 /* ---------- Reveal primitives ----------
    Hidden state lives in CSS but is only applied when JS is driving the
    animation, so the page is fully readable if the script never runs. */

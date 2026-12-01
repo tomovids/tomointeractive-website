@@ -20,6 +20,8 @@ import { prefersReducedMotion, isCoarsePointer } from "@/lib/motion";
 export default function SmoothScroll() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+    // Tells the inline failsafe in <head> that the client runtime is alive.
+    document.documentElement.setAttribute("data-anim-ready", "");
 
     if (prefersReducedMotion() || isCoarsePointer()) {
       // Native scrolling only; ScrollTrigger still works off window scroll.
