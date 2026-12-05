@@ -16,12 +16,12 @@ export default function Home() {
       <main id="main">
         <Hero />
 
-        <section id="apps" className="px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
+        <section id="work" className="px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
           <div className="mx-auto max-w-[1280px]">
             <div className="mb-12 flex flex-wrap items-end justify-between gap-8 sm:mb-16">
               <div className="max-w-[680px]">
                 <Reveal className="mb-6">
-                  <Label className="text-evergreen">Our apps</Label>
+                  <Label className="text-evergreen">Our work</Label>
                 </Reveal>
                 <MaskedHeading
                   lines={["Things we've put", "into the world."]}
@@ -31,8 +31,8 @@ export default function Home() {
               </div>
               <Reveal className="max-w-[34ch]">
                 <p className="text-[1rem] leading-[1.6] text-midnight/70">
-                  Consumer apps designed, built and shipped in-house &mdash; then
-                  looked after long after launch.
+                  Apps, games and software designed, built and shipped in-house
+                  &mdash; then looked after long after launch.
                 </p>
               </Reveal>
             </div>

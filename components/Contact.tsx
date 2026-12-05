@@ -206,7 +206,7 @@ export default function Contact() {
         </div>
 
         <Reveal className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-ivory/12 pt-8">
-          <Label className="text-ivory/60">App support</Label>
+          <Label className="text-ivory/60">Product support</Label>
           {SUPPORT_LINKS.map((s) =>
             s.href ? (
               <a

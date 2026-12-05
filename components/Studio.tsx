@@ -25,7 +25,7 @@ export default function Studio() {
           <Reveal className="mt-7">
             <p className="text-[1.08rem] leading-[1.6] text-midnight/70">
               We take on a small number of products at a time, which means the
-              people you meet are the people building your app.
+              people you meet are the people building your product.
             </p>
           </Reveal>
         </div>

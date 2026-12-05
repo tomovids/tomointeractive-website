@@ -6,7 +6,7 @@ import { prefersReducedMotion } from "@/lib/motion";
 import Wordmark from "./Wordmark";
 
 const LINKS = [
-  { label: "Our Apps", href: "#apps", id: "apps" },
+  { label: "Our Work", href: "#work", id: "work" },
   { label: "Studio", href: "#studio", id: "studio" },
   { label: "Contact", href: "#contact", id: "contact" },
 ];

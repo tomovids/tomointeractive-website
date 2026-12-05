@@ -25,7 +25,7 @@ export default function Hero() {
       <div className="relative mx-auto max-w-[1280px]">
         <div className="hero-soft hero-soft-1 mb-8 inline-flex items-center gap-2.5 rounded-pill border border-evergreen/20 bg-ivory/60 px-4 py-2">
           <span className="h-2 w-2 rounded-full bg-pear ring-2 ring-evergreen/30" />
-          <Label className="text-evergreen">Independent app studio — Manchester</Label>
+          <Label className="text-evergreen">Independent software studio — Manchester</Label>
         </div>
 
         {/* The headline takes the full column: at 130px it needs the width,
@@ -35,20 +35,20 @@ export default function Hero() {
             <span>Good ideas.</span>
           </span>
           <span className="mask-line hero-line">
-            <span className="text-evergreen">Better apps.</span>
+            <span className="text-evergreen">Better software.</span>
           </span>
         </h1>
 
         <div className="mt-12 grid items-center gap-12 lg:mt-4 lg:grid-cols-[1fr_auto] lg:gap-10">
           <div className="lg:pb-8">
             <p className="hero-soft hero-soft-2 max-w-[46ch] text-[clamp(1.05rem,1.5vw,1.3rem)] leading-[1.55] text-midnight/70">
-              We&rsquo;re an independent digital product studio building
-              thoughtful apps that make everyday life a little better.
+              We&rsquo;re an independent studio building apps, games and software
+              that make everyday life a little better.
             </p>
 
             <div className="hero-soft hero-soft-3 mt-9 flex flex-wrap items-center gap-3">
-              <MagneticButton href="#apps" tone="dark">
-                Explore our apps
+              <MagneticButton href="#work" tone="dark">
+                See our work
               </MagneticButton>
               <MagneticButton href="#studio" tone="outline" withArrow={false}>
                 About the studio

@@ -28,24 +28,24 @@ const SITE = "https://tomointeractive.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: "Tomo Interactive — Independent app studio",
+  title: "Tomo Interactive — Independent software studio",
   description:
-    "An independent digital product studio building thoughtful apps that make everyday life a little better.",
+    "An independent studio building apps, games and software that make everyday life a little better.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: SITE,
     siteName: "Tomo Interactive",
-    title: "Tomo Interactive — Independent app studio",
+    title: "Tomo Interactive — Independent software studio",
     description:
-      "An independent digital product studio building thoughtful apps that make everyday life a little better.",
+      "An independent studio building apps, games and software that make everyday life a little better.",
     images: [{ url: "/assets/og-image.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tomo Interactive — Independent app studio",
+    title: "Tomo Interactive — Independent software studio",
     description:
-      "An independent digital product studio building thoughtful apps that make everyday life a little better.",
+      "An independent studio building apps, games and software that make everyday life a little better.",
     images: ["/assets/og-image.png"],
   },
   // ?v= busts browser icon caches, which are unusually sticky — without it a
@@ -72,7 +72,7 @@ const ORG_JSONLD = {
   alternateName: "Tomo Interactive",
   url: SITE,
   description:
-    "Independent digital product studio building mobile apps and consumer software.",
+    "Independent software studio building apps, games and custom software.",
   email: "contact@tomointeractive.com",
   legalName: "TOMO INTERACTIVE LTD",
   founder: { "@type": "Person", name: "Luke Thomson" },

@@ -10,7 +10,7 @@ const LEGAL: { label: string; href: string | null }[] = [
 ];
 
 const STUDIO_LINKS = [
-  { label: "Our Apps", href: "#apps" },
+  { label: "Our Work", href: "#work" },
   { label: "Studio", href: "#studio" },
   { label: "Contact", href: "#contact" },
 ];
@@ -23,7 +23,7 @@ export default function Footer() {
           <div>
             <Wordmark tone="light" className="h-[22px]" />
             <p className="mt-5 max-w-[32ch] text-[0.95rem] leading-[1.6] text-ivory/60">
-              An independent digital product studio building thoughtful apps for
+              An independent studio building apps, games and software for
               everyday life.
             </p>
           </div>
@@ -53,11 +53,11 @@ export default function Footer() {
           </nav>
 
           <div>
-            <Label className="text-ivory/60">Apps</Label>
+            <Label className="text-ivory/60">Work</Label>
             <ul className="mt-5 space-y-3">
               <li>
                 <a
-                  href="#apps"
+                  href="#work"
                   className="text-[0.95rem] text-ivory/75 transition-colors hover:text-pear"
                 >
                   Measy
